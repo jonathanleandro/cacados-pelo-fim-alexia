@@ -1130,5 +1130,6 @@ const SCENES = {
     endHeading: "Continua…",
     endTitle: "em Caçados Pelo Fim — Ponto Cego",
     endNote: "Fim da Extensão do Capítulo 1 — Alexia",
+    endMusic: "fuga",
   },
 };
