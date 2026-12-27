@@ -1121,7 +1121,7 @@ const SCENES = {
     music: "segredos",
     lines: [
       { speaker: "", text: "Uma única tela acende no escuro." },
-      { speaker: "sistema", sfx: "glitch", fx: "glitch", text: "BEM-VINDA DE VOLTA, ECO." },
+      { speaker: "sistema", sfx: "glitch", fx: "glitch", text: "BEM-VINDA DE VOLTA, ALEXIA." },
       { speaker: "sistema", text: "TRANSMISSÃO AGENDADA: HOJE, AO ANOITECER.\nDESTINO: TODAS AS TELAS DE NEO-AMÉRICA." },
       { speaker: "alexia", text: "Hora de mostrar para todo mundo o que eu vi." },
     ],
