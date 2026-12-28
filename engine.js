@@ -4,7 +4,7 @@ const $ = (id) => document.getElementById(id);
 const STORY = { title: STORY_TITLE, subtitle: STORY_SUBTITLE, start: START };
 // Imagens enviadas pelo editor que ainda não chegaram ao GitHub Pages
 const IMG_OVERRIDES = {};
-const SAVE_KEY = "ponto-cego-save-v3";
+const SAVE_KEY = "alexia-save-v1"; // separado do Ponto Cego (mesmo armazenamento do navegador)
 const imgs = [$("imgA"), $("imgB")];
 // Marcas de decisão (FLAGS no story.js): valem nas condições, mas não aparecem como pistas
 const FLAG_INFO = typeof FLAGS !== "undefined" ? FLAGS : {};
