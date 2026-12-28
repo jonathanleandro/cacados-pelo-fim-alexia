@@ -435,7 +435,7 @@ const SCENES = {
   },
 
   d2_escapa: {
-    img: "cena_13",
+    img: "preto",
     lines: [
       { speaker: "", sfx: "porta_metro", text: "As portas se abrem numa estação quase vazia. Ninguém a espera." },
     ],
@@ -1139,8 +1139,8 @@ const SCENES = {
     end: true,
     endStyle: "continua",
     endHeading: "Continua…",
-    endTitle: "em Caçados Pelo Fim — Ponto Cego",
-    endNote: "Fim da Extensão do Capítulo 1 — Alexia",
+    endTitle: "em Caçados Pelo Fim — Neo-América",
+    endNote: "O próximo ciclo começa em...",
     endMusic: "fuga",
   },
 };
