@@ -1136,6 +1136,7 @@ const SCENES = {
     music: "segredos",
     lines: [
       { speaker: "alexia", text: "Preciso iniciar os preparativos. Para a noite do jogo." },
+      { speaker: "alexia", text: "Pai... Eu  vou te encontrar..." },
     ],
     end: true,
     endStyle: "continua",
