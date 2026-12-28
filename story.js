@@ -200,8 +200,14 @@ const SCENES = {
     lines: [
       { speaker: "", sfx: "glitch", fx: "glitch", text: "Ela invade as câmeras sem diminuir o ritmo. Semáforos enlouquecem." },
       { speaker: "", sfx: "metal", fx: "tremor", text: "Outdoors trocam propagandas por mensagens de erro. Carros colidem atrás dela." },
-      { speaker: "", sfx: "apagao", fx: "escurecer", text: "Então, toda a avenida cai na escuridão. Os hologramas desaparecem. Pessoas gritam nas ruas." },
-      { speaker: "", fx: "escurecer", text: "A pulseira a guia pela penumbra, mas sua mente a leva para outro lugar." },
+    ],
+    next: "cena_10_b",
+  },
+
+  cena_10_b: {
+    img: "preto",
+    lines: [
+      { speaker: "", fx: "escurecer", text: "A pulseira a guia pela penumbra, enquanto sua mente a leva para outro lugar." },
     ],
     next: "cena_10_1",
   },
@@ -223,7 +229,8 @@ const SCENES = {
     music: "fuga",
     ambient: "chuva",
     lines: [
-      { speaker: "", text: "Quando percebe, o mapa da pulseira aponta dois caminhos possíveis." },
+      { speaker: "", text: "Então, um bipe a trás de volta a realidade." },
+      { speaker: "pulseira", text: "Quando percebe, o mapa da pulseira aponta dois caminhos possíveis." },
       { speaker: "pulseira", text: "Rota 1: avenida principal — 2 minutos.\nRota 2: becos — 6 minutos." },
     ],
     choices: [
@@ -275,7 +282,7 @@ const SCENES = {
     lines: [
       { speaker: "", sfx: "helicoptero", text: "Na metade do caminho, um helicóptero se aproxima." },
       { speaker: "", fx: "clarao", text: "O holofote varre as vielas e para a poucos metros dela." },
-      { speaker: "alexia", text: "Não respira. Não se mexe." },
+      { speaker: "alexia", text: "Alexia meche em sua pulseira." },
     ],
     next: "escolha_b2_3",
   },
@@ -283,7 +290,7 @@ const SCENES = {
   escolha_b2_3: {
     img: "escolha_b2_3",
     lines: [
-      { speaker: "", sfx: "heart", text: "Ele permanece parado por um minuto inteiro…" },
+      { speaker: "", sfx: "heart", text: "O helicóptero permanece parado por um minuto inteiro…" },
       { speaker: "", text: "…e então se vai." },
     ],
     next: "escolha_b2_4",
@@ -315,7 +322,7 @@ const SCENES = {
     img: "cena_13",
     lines: [
       { speaker: "", text: "Alexia chega à plataforma e embarca no trem." },
-      { speaker: "", sfx: "porta_metro", text: "As portas se fecham segundos antes de os soldados alcançarem a plataforma." },
+      { speaker: "", sfx: "porta_metro", text: "As portas se fecham segundos antes de os soldados alcançarem a alcançarem." },
     ],
     next: "cena_15",
   },
@@ -356,7 +363,7 @@ const SCENES = {
     lines: [
       { speaker: "passageiro", text: "Dez mil Neo-Dólares?" },
       { speaker: "passageira", text: "Por que pagariam tanto por uma garota?" },
-      { speaker: "homem", text: "Dizem que alguém invadiu o computador central hoje à noite." },
+      { speaker: "homem", text: "Ela é a filha do conselheiro que foi preso." },
       { speaker: "", text: "Alexia mantém a cabeça baixa." },
     ],
     next: "cena_18",
@@ -365,7 +372,7 @@ const SCENES = {
   cena_18: {
     img: "cena_18",
     lines: [
-      { speaker: "", text: "Uma criança sentada do outro lado do vagão a encara." },
+      { speaker: "", text: "Uma criança do outro lado do vagão a encara." },
       { speaker: "", text: "Olha para a foto flutuando no ar. Depois, para ela." },
     ],
     choices: [
@@ -375,9 +382,16 @@ const SCENES = {
   },
 
   escolha_d2_1: {
-    img: "escolha_d2_1",
+    img: "cena_18",
     lines: [
       { speaker: "", text: "Alexia sorri de volta." },
+    ],
+    next: "escolha_d2_1_b",
+  },
+
+  escolha_d2_1_b: {
+    img: "escolha_d2_1",
+    lines: [
       { speaker: "", text: "A criança cutuca a mãe e aponta para ela. Os outros passageiros começam a encará-la." },
     ],
     next: "escolha_d2_2",
@@ -423,7 +437,6 @@ const SCENES = {
     img: "cena_13",
     lines: [
       { speaker: "", sfx: "porta_metro", text: "As portas se abrem numa estação quase vazia. Ninguém a espera." },
-      { speaker: "alexia", text: "Esquerda. Ainda bem." },
     ],
     next: "lembranca_codigo",
   },
@@ -450,7 +463,7 @@ const SCENES = {
     img: "preto",
     music: "segredos",
     lines: [
-      { speaker: "", sfx: "glitch", fx: "glitch", text: "Linhas de código preenchem sua mente mais uma vez." },
+      { speaker: "", sfx: "glitch", fx: "glitch", text: "Enquanto caminha, sua mente é puxada para outro lugar." },
     ],
     next: "cena_19",
   },
