@@ -339,7 +339,7 @@
         out.push("    ],");
       } else if (s.end) {
         out.push("    end: true,");
-        for (const k of ["endStyle", "endKicker", "endHeading", "endTitle", "endNote", "endMusic"]) {
+        for (const k of ["endStyle", "endKicker", "endHeading", "endTitle", "endNote", "endMusic", "retryScene"]) {
           if (s[k] != null && s[k] !== "") out.push(`    ${k}: ${q(s[k])},`);
         }
       } else if (Array.isArray(s.next)) {
@@ -768,6 +768,10 @@
         field("endHeading", "Título grande", END_STYLES[style].heading),
         field("endTitle", "Subtítulo", STORY.subtitle),
         field("endNote", "Linha menor abaixo", "(opcional)"),
+        style === "gameover" ? [h("label", {}, "“Voltar à última escolha” leva para"),
+          h("select", { value: s.retryScene || "", onchange: (e) => { if (e.target.value) s.retryScene = e.target.value; else delete s.retryScene; changed(); } },
+            opt("", "— a última escolha feita —", s.retryScene || ""),
+            Object.entries(SCENES).filter(([, x]) => x.choices).map(([k]) => opt(k, k, s.retryScene)))] : null,
       ];
     }
     const setMode = (m) => {

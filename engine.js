@@ -277,7 +277,18 @@ const END_STYLES = {
   continua: { heading: "Continua…", kicker: "", hint: "Jogue de novo para descobrir as pistas que faltam." },
 };
 // Última escolha feita, para o "Voltar à última escolha" do game over
+// Última escolha feita; a cena final pode indicar outra (retryScene) quando a decisão
+// que levou ao Game Over foi tomada antes (ex.: a plataforma do metrô)
 function lastChoiceIndex() {
+  const target = SCENES[state?.scene]?.retryScene;
+  for (let i = trail.length - 1; i >= 0; i--) {
+    const t = trail[i], sc = SCENES[t.scene];
+    if (target && t.scene !== target) continue;
+    if (sc?.choices && t.line >= visibleLines(t.scene, t.flags).length - 1) return i;
+  }
+  return target ? lastChoiceAny() : -1; // cena indicada não está no histórico: usa a última escolha
+}
+function lastChoiceAny() {
   for (let i = trail.length - 1; i >= 0; i--) {
     const t = trail[i], sc = SCENES[t.scene];
     if (sc?.choices && t.line >= visibleLines(t.scene, t.flags).length - 1) return i;

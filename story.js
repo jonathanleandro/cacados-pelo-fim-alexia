@@ -431,6 +431,7 @@ const SCENES = {
     endHeading: "Game Over",
     endTitle: "O trem da direita levou você direto até eles",
     endNote: "A plataforma mais rápida era também a mais vigiada — e o vagão inteiro tinha visto seu rosto.",
+    retryScene: "escolha_c1_1",
   },
 
   d2_escapa: {
@@ -454,9 +455,28 @@ const SCENES = {
     img: "preto",
     lines: [
       { speaker: "", sfx: "apagao", text: "Alexia continua escondida até que o trem chegue a plataforma." },
-      { speaker: "", text: "Ela deixa o vagão no instante que as portas se abrem." },
+      { speaker: "", if: "!plataforma_direita", text: "Ela deixa o vagão no instante que as portas se abrem." },
     ],
-    next: "lembranca_codigo",
+    next: [
+      { if: "plataforma_direita", to: "escolha_d1_capturada" },
+      { to: "lembranca_codigo" },
+    ],
+  },
+
+  escolha_d1_capturada: {
+    img: "escolha_d2_3",
+    lines: [
+      { speaker: "", sfx: "porta_metro", text: "As portas se abrem. Um pelotão de soldados entra no trem antes que alguém consiga sair." },
+      { speaker: "policial", text: "Ninguém sai! Confiram o rosto de cada passageiro!" },
+      { speaker: "", text: "Eles avançam vagão por vagão. Não há para onde correr. Alexia é encontrada e capturada." },
+    ],
+    end: true,
+    endStyle: "gameover",
+    endKicker: "Capturada",
+    endHeading: "Game Over",
+    endTitle: "O trem da direita levou você direto até eles",
+    endNote: "A plataforma mais rápida era também a mais vigiada.",
+    retryScene: "escolha_c1_1",
   },
 
   lembranca_codigo: {
