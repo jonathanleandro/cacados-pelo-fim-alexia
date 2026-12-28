@@ -37,6 +37,7 @@ const CHARACTERS = {
   policial: { name: "Policial", color: "#7f93a8" },
   megafone: { name: "Megafone", color: "#7f93a8" },
   comandante: { name: "Comandante", color: "#c9c4b8" },
+  pai: { name: "Pai", color: "#9fc3ff" },
 };
 
 // Pistas: descobertas nas falas (clue) e listadas no caderno e na tela de fim
@@ -219,7 +220,7 @@ const SCENES = {
     lines: [
       { speaker: "", fx: "zoom", text: "Desde pequena, seu pai dizia que tudo deixava padrões." },
       { speaker: "", text: "Ela ainda consegue vê-lo projetando estrelas no teto do quarto, entre livros espalhados e mapas abertos sobre a mesa." },
-      { speaker: "yan", clue: "padroes", text: "O segredo é aprender a enxergar, filha." },
+      { speaker: "pai", clue: "padroes", text: "O segredo é aprender a enxergar, filha." },
     ],
     next: "cena_11",
   },
@@ -352,7 +353,7 @@ const SCENES = {
     img: "cena_17_cartaz",
     lines: [
       { speaker: "", fx: "zoom", text: "Uma foto antiga de Alexia surge no ar." },
-      { speaker: "sistema", clue: "recompensa", text: "DESAPARECIDA: ALEXIA DIAS FERREIRA\nRECOMPENSA: N$ 10.000" },
+      { speaker: "sistema", clue: "recompensa", text: "DESAPARECIDA\nRECOMPENSA: N$ 10.000" },
       { speaker: "", sfx: "heart", text: "O coração dela dispara." },
     ],
     next: "cena_17",
@@ -363,7 +364,7 @@ const SCENES = {
     lines: [
       { speaker: "passageiro", text: "Dez mil Neo-Dólares?" },
       { speaker: "passageira", text: "Por que pagariam tanto por uma garota?" },
-      { speaker: "homem", text: "Ela é a filha do conselheiro que foi preso." },
+      { speaker: "homem", text: "Deve ser filha de algum ricasso que desapareceu. Assim como as demais." },
       { speaker: "", text: "Alexia mantém a cabeça baixa." },
     ],
     next: "cena_18",
@@ -497,7 +498,7 @@ const SCENES = {
       { speaker: "sistema", sfx: "erro", fx: "glitch,alarme", text: "ACESSO NÃO AUTORIZADO" },
       { speaker: "", sfx: "apagao", text: "Naquela noite, seu pai arrancou o computador da tomada tão rápido que pareceu um borrão." },
       { speaker: "", text: "Ela nunca esqueceu os olhos dele." },
-      { speaker: "yan", text: "Esqueça o que você viu, Alexia. Por favor." },
+      { speaker: "pai", text: "Esqueça o que você viu, Alexia. Por favor." },
     ],
     next: "cena_22",
   },
@@ -569,7 +570,7 @@ const SCENES = {
   cena_28: {
     img: "cena_28",
     lines: [
-      { speaker: "yan", text: "Alexia…" },
+      { speaker: "pai", text: "Alexia…" },
       { speaker: "", text: "A voz dele falha." },
       { speaker: "", text: "Sobre a cama, uma mulher permanece imóvel, coberta até o rosto." },
     ],
@@ -637,7 +638,7 @@ const SCENES = {
     lines: [
       { speaker: "", sfx: "vidro", text: "O piso range e vidros se partem. Seu pai é arrastado pelos corredores." },
       { speaker: "", text: "Ela tenta alcançá-lo, mas ele a faz parar." },
-      { speaker: "yan", clue: "sobreviver", fx: "tremor", text: "ALEXIA! Você precisa sobreviver!" },
+      { speaker: "pai", clue: "sobreviver", fx: "tremor", text: "ALEXIA! Você precisa sobreviver!" },
       { speaker: "", text: "A porta se fecha." },
     ],
     next: "viaduto_alarme",
