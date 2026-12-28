@@ -453,8 +453,8 @@ const SCENES = {
   d1_apagao: {
     img: "preto",
     lines: [
-      { speaker: "", sfx: "apagao", text: "Ela apaga as luzes do vagão." },
-      { speaker: "", text: "Quando a iluminação volta, ela já está em outro vagão, com as portas prestes a abrir." },
+      { speaker: "", sfx: "apagao", text: "Alexia continua escondida até que o trem chegue a plataforma." },
+      { speaker: "", text: "Ela deixa o vagão no instante que as portas se abrem." },
     ],
     next: "lembranca_codigo",
   },
@@ -595,7 +595,7 @@ const SCENES = {
     music: "fuga",
     ambient: "chuva",
     lines: [
-      { speaker: "", sfx: "trovao", fx: "clarao", text: "A chuva volta com força. Alexia continua andando." },
+      { speaker: "", sfx: "trovao", fx: "clarao", text: "A chuva volta com força. Alexia continua correndo." },
     ],
     next: "cena_30",
   },
@@ -605,7 +605,15 @@ const SCENES = {
     music: "tensao",
     lines: [
       { speaker: "", text: "Mais à frente, dois soldados interrogam um homem e mostram uma foto." },
+    ],
+    next: "cena_30_b",
+  },
+
+  cena_30_b: {
+    img: "preto",
+    lines: [
       { speaker: "", text: "A foto dela." },
+      { speaker: "", text: "Então, outra lembrança vem à tona." },
     ],
     next: "cena_31",
   },
@@ -615,7 +623,6 @@ const SCENES = {
     music: "memoria",
     ambient: "none",
     lines: [
-      { speaker: "", text: "Então, outra lembrança vem à tona." },
       { speaker: "", sfx: "explosao", fx: "tremor,clarao", text: "Homens armados invadindo sua casa." },
     ],
     next: "cena_32",
@@ -637,14 +644,7 @@ const SCENES = {
     music: "tensao",
     ambient: "chuva",
     lines: [
-      { speaker: "", sfx: "alarme", fx: "alarme", text: "Um alarme interrompe seus pensamentos." },
-    ],
-    next: "cena_33",
-  },
-
-  cena_33: {
-    img: "cena_33",
-    lines: [
+      { speaker: "", sfx: "alarme", fx: "alarme", text: "Um alarme interrompe em seus pensamentos." },
       { speaker: "", text: "Alexia corre até parar debaixo de um viaduto." },
       { speaker: "", text: "Silêncio. Só a chuva batendo no concreto." },
     ],
@@ -665,8 +665,8 @@ const SCENES = {
     lines: [
       { speaker: "", sfx: "sirenes", fx: "clarao", text: "Faróis acendem. Escudos táticos se fecham em semicírculo." },
       { speaker: "", text: "São onze policiais, com fuzis de pulso apontados para o peito dela." },
-      { speaker: "megafone", text: "Você está cercada. Mãos na cabeça!" },
-      { speaker: "megafone", text: "Agora." },
+      { speaker: "comandante", text: "Você está cercada. Mãos na cabeça!" },
+      { speaker: "comandante", text: "Agora." },
     ],
     choices: [
       { label: "Render-se", to: "escolha_g1_1", set: ["rendeu"] },
@@ -691,17 +691,24 @@ const SCENES = {
     lines: [
       { speaker: "", sfx: "apagao", fx: "escurecer", if: "rendeu", text: "Ainda ajoelhada, ela desliza o polegar pela pulseira. Todas as luzes se apagam, exceto as das viaturas." },
       { speaker: "", sfx: "apagao", fx: "escurecer", if: "!rendeu", text: "O polegar desliza pela pulseira e todas as luzes se apagam, exceto as das viaturas." },
-      { speaker: "", sfx: "metal", text: "Ela joga uma granada, que quica no asfalto." },
+    ],
+    next: "cena_36_b",
+  },
+
+  cena_36_b: {
+    img: "cena_37",
+    lines: [
+      { speaker: "", sfx: "metal", text: "Em seguida, ela joga uma granada, que quica no asfalto." },
     ],
     next: "cena_37",
   },
 
   cena_37: {
-    img: "cena_37",
+    img: "cena_38",
     lines: [
       { speaker: "", sfx: "pulso,zumbido", fx: "azul,tremor", text: "Um pulso azul engole o pátio e apaga as viaturas." },
       { speaker: "policial", text: "A visão noturna dos capacetes não está funcionando!" },
-      { speaker: "megafone", text: "Mantenham posição! Lanternas de emergência!" },
+      { speaker: "comandante", text: "Mantenham posição! Lanternas de emergência!" },
     ],
     next: "cena_38",
   },
@@ -760,7 +767,7 @@ const SCENES = {
   viaduto_borda: {
     img: "preto",
     lines: [
-      { speaker: "", text: "Seis feixes de luz viram para o mesmo lado. Mas Alexia já está do outro." },
+      { speaker: "", text: "Nove feixes de luz viram para o mesmo lado. Mas Alexia já está do outro." },
       { speaker: "", text: "Ela corre pela borda, por trás dos guardas." },
     ],
     next: "cena_44",
@@ -775,9 +782,16 @@ const SCENES = {
   },
 
   cena_45: {
-    img: "cena_45",
+    img: "cena_44",
     lines: [
       { speaker: "", sfx: "choque,choque", fx: "azul", text: "Mais dois desabam ao mesmo tempo, num estalo duplo." },
+    ],
+    next: "cena_45_b",
+  },
+
+  cena_45_b: {
+    img: "cena_45",
+    lines: [
       { speaker: "", sfx: "choque", fx: "tremor", text: "O quinto aponta o fuzil na direção dela, mas é eletrocutado em seguida." },
     ],
     next: "viaduto_circulo",
@@ -787,7 +801,7 @@ const SCENES = {
     img: "preto",
     lines: [
       { speaker: "policial", text: "ELA ESTÁ DENTRO DA FORMAÇÃO!" },
-      { speaker: "megafone", text: "Fechem! Fechem o círculo!" },
+      { speaker: "comandante", text: "Fechem! Fechem o círculo!" },
       { speaker: "", fx: "clarao", text: "As lanternas se apertam e os feixes se cruzam no centro do pátio. A luz fica tão forte que os policiais ofuscam uns aos outros." },
     ],
     next: "cena_47",
@@ -801,7 +815,7 @@ const SCENES = {
       { speaker: "alexia", text: "Quando religarem, a visão noturna volta junto. Pensa." },
     ],
     choices: [
-      { label: "Usar o vírus nos capacetes", to: "escolha_h1_2" },
+      { label: "Lançar um vírus nos capacetes", to: "escolha_h1_2" },
       { label: "Lançar a bomba de fumaça", to: "escolha_h2_1" },
     ],
   },
@@ -842,7 +856,7 @@ const SCENES = {
   escolha_h1_2: {
     img: "escolha_h1_2",
     lines: [
-      { speaker: "", text: "Alexia mexe na pulseira." },
+      { speaker: "", text: "Alexia mexe em sua pulseira." },
       { speaker: "pulseira", sfx: "computador", fx: "glitch", text: "ENVIANDO VÍRUS…" },
       { speaker: "", sfx: "zumbido", text: "O código chega aos capacetes no exato instante em que eles religam, com um zumbido em coro." },
     ],
@@ -893,7 +907,7 @@ const SCENES = {
   cena_50: {
     img: "cena_50",
     lines: [
-      { speaker: "", text: "Assim que a munição acaba, ele saca um cassetete e parte para cima dela." },
+      { speaker: "", text: "Assim que a munição acaba, ele saca um bastão luminoso e parte para cima dela." },
     ],
     next: "viaduto_golpes",
   },
@@ -903,7 +917,7 @@ const SCENES = {
     lines: [
       { speaker: "", text: "Alexia avança. O primeiro golpe acerta o ar. O segundo raspa seu ombro. O terceiro vem com força total." },
       { speaker: "", text: "Alexia não bloqueia. Ela gira." },
-      { speaker: "", sfx: "metal", fx: "tremor", text: "O cassetete passa rente ao seu rosto e acerta em cheio o capô da viatura." },
+      { speaker: "", sfx: "metal", fx: "tremor", text: "O bastão passa rente ao seu rosto e acerta em cheio o capô da viatura." },
     ],
     next: "cena_51",
   },
@@ -924,7 +938,7 @@ const SCENES = {
     ambient: "goteiras",
     lines: [
       { speaker: "", text: "Os dois últimos se olham. Depois, olham para os colegas caídos." },
-      { speaker: "", text: "O mais jovem foge. O mais velho permanece." },
+      { speaker: "", text: "O mais jovem foge, enquanto o mais velho permanece." },
       { speaker: "", text: "O silêncio volta ao pátio. Só se ouvem a água pingando do viaduto e a respiração ofegante dela." },
     ],
     next: "cena_53",
@@ -935,7 +949,7 @@ const SCENES = {
     music: "tensao",
     lines: [
       { speaker: "", text: "O último homem emerge das sombras, com um sinalizador fumegando numa mão e um revólver na outra." },
-      { speaker: "comandante", text: "Onze homens. Em menos de dois minutos." },
+      { speaker: "comandante", text: "Dez homens. Em menos de dois minutos. Impressionante!" },
       { speaker: "comandante", text: "Mas agora o jogo acabou." },
     ],
     next: "cena_54",
@@ -969,7 +983,7 @@ const SCENES = {
   cena_57: {
     img: "cena_57",
     lines: [
-      { speaker: "comandante", text: "Esperta. Mas não vai ser tão fácil assim." },
+      { speaker: "comandante", text: "Esperando eu gastar toda a munição. Esperta. Mas não vai ser tão fácil assim." },
     ],
     next: "cena_58",
   },
@@ -987,8 +1001,8 @@ const SCENES = {
     img: "cena_59",
     lines: [
       { speaker: "", fx: "zoom", text: "Agora ele está dentro da poça. A água sobe até o calcanhar da bota." },
-      { speaker: "comandante", text: "Você está guardando alguma coisa." },
-      { speaker: "comandante", text: "Não há mais viaturas para você, garota. Saia daí. Vamos terminar isso olhando nos olhos." },
+      { speaker: "comandante", text: "Seus truques acabaram, não é mesmo?" },
+      { speaker: "comandante", text: "Não há mais viaturas para você se esconder, garota. Saia daí. Vamos terminar isso olhando nos olhos." },
     ],
     next: "cena_60",
   },
@@ -997,12 +1011,12 @@ const SCENES = {
     img: "cena_60",
     lines: [
       { speaker: "", text: "Alexia se levanta." },
-      { speaker: "", text: "Deixa a última viatura com as mãos abertas ao lado do corpo, no meio do espaço vazio sob o viaduto. Não há nada entre os dois." },
-      { speaker: "", fx: "zoom", text: "A mão direita desce devagar até o bolso. Os dedos tocam o metal frio do último disco." },
+      { speaker: "", text: "Retira os óculos e deixa a última viatura com as mãos abertas ao lado do corpo, no meio do espaço vazio sob o viaduto. Não há nada entre os dois." },
+      { speaker: "", fx: "zoom", text: "A mão direita desce devagar até o bolso. Os dedos tocam o metal frio de um último disco." },
     ],
     choices: [
-      { label: "Finalizar rápido", to: "escolha_i1_preto" },
-      { label: "Finalizar com estilo", to: "escolha_i2_1" },
+      { label: "Encerrar a luta com ação", to: "escolha_i1_preto" },
+      { label: "Encerrar a luta com estilo", to: "escolha_i2_1" },
     ],
   },
 
@@ -1010,7 +1024,7 @@ const SCENES = {
     img: "preto",
     lines: [
       { speaker: "", text: "Alexia avança para cravar o disco no comandante." },
-      { speaker: "", sfx: "tiro_revolver", fx: "clarao", text: "Ele atira. A bala passa a um palmo dela." },
+      { speaker: "", sfx: "tiro_revolver", fx: "clarao", text: "Ele atira. Cada bala passa a um palmo dela, até restar uma." },
       { speaker: "", sfx: "metal", fx: "tremor", text: "Ela está a centímetros dele quando o pé escorrega na poça. E ela cai." },
     ],
     next: "escolha_i1_1",
@@ -1033,7 +1047,7 @@ const SCENES = {
   escolha_i2_1: {
     img: "escolha_i2_1",
     lines: [
-      { speaker: "", text: "Alexia lança o disco com o polegar, como quem joga uma moeda." },
+      { speaker: "", text: "Alexia lança o disco com o polegar." },
     ],
     next: "escolha_i2_preto",
   },
@@ -1043,7 +1057,7 @@ const SCENES = {
     lines: [
       { speaker: "", text: "O disco cai rente ao chão, girando, e desliza pelo asfalto encharcado." },
       { speaker: "", text: "É baixo demais e lento demais para parecer um ataque. O comandante vê o disco e não reage." },
-      { speaker: "", text: "Os olhos dele continuam no peito dela, o dedo no gatilho. Porque não é nele que o disco está mirando." },
+      { speaker: "", text: "Os olhos dele continuam no peito dela e o dedo no gatilho. Porque não é nele que o disco está mirando." },
       { speaker: "", text: "O metal desliza os últimos centímetros, toca a borda da poça e afunda." },
       { speaker: "", sfx: "glitch_digital", text: "Clique." },
     ],
@@ -1064,7 +1078,7 @@ const SCENES = {
     lines: [
       { speaker: "", sfx: "metal", text: "O revólver escapa dos dedos dele e mergulha na poça." },
       { speaker: "", text: "O comandante cai de joelhos, depois de lado, sobre a água, que já está escura e quieta de novo." },
-      { speaker: "comandante", clue: "comandante", text: "Eles… vão te encontrar. O ciclo… já começou." },
+      { speaker: "comandante", clue: "comandante", text: "É tarde demais... para você... para o seu pai" },
       { speaker: "", text: "Alexia o encara por um instante. Depois, deixa o local." },
     ],
     next: "cena_61",
@@ -1116,10 +1130,7 @@ const SCENES = {
     img: "preto",
     music: "segredos",
     lines: [
-      { speaker: "", text: "Uma única tela acende no escuro." },
-      { speaker: "sistema", sfx: "glitch", fx: "glitch", text: "BEM-VINDA DE VOLTA, ALEXIA." },
-      { speaker: "sistema", text: "TRANSMISSÃO AGENDADA: HOJE, AO ANOITECER.\nDESTINO: TODAS AS TELAS DE NEO-AMÉRICA." },
-      { speaker: "alexia", text: "Hora de mostrar para todo mundo o que eu vi." },
+      { speaker: "alexia", text: "Preciso iniciar os preparativos. Para a noite do jogo." },
     ],
     end: true,
     endStyle: "continua",
