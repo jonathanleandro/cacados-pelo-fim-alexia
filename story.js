@@ -1,19 +1,23 @@
 // =====================================================================
-//  ROTEIRO — Caçados Pelo Fim · Alexia
+//  ROTEIRO — Caçados Pelo Fim · Ponto Cego
+//  Gerado pelo editor do site (abra o site com ?editar para alterar).
 //
 //  Cada cena (uma imagem) tem:
-//    img:     nome do arquivo em /img (sem .webp) — "preto" é a tela escura
-//    music:   música a partir desta cena (continua até outra cena trocar; "none" = silêncio)
-//    ambient: som/clima de fundo a partir desta cena: chuva, chuva_fina, abafada, goteiras, none
-//    lines:   lista de falas { speaker, text, name?, clue?, if?, pos?, sfx?, fx? }
+//    img:     nome do arquivo em /img (sem .webp)
+//    lines:   lista de falas { speaker, text, name?, clue?, if?, pos? }
 //               speaker: chave de CHARACTERS ("" = narração)
+//               name:    nome na etiqueta só nesta fala (opcional)
 //               clue:    pista revelada quando esta fala aparece (chave de CLUES)
 //               if:      só aparece com a pista/marca: "x", "!x" (sem), "a|b" (qualquer), "a&b" (as duas)
-//               sfx:     efeito sonoro ao mostrar a fala (vários separados por vírgula)
-//               fx:      efeito visual: tremor, clarao, azul, glitch, piscar, zoom, alarme, escurecer
-//    next:    próxima cena — ou desvios: [{ if: "marca", to: "cena" }, { to: "cena" }]
+//               pos:     "top" para a caixa no alto da tela
+//               sfx:     efeito sonoro ao mostrar a fala (ex.: "siren" ou "static,glitch")
+//    music:   música a partir desta cena (continua nas seguintes; "none" = silêncio)
+//    next:    próxima cena (depois da última fala)
 //    choices: [{ label, to, set? }] — set: marcas de decisão que a escolha liga
-//    end:     true → tela de fim (endStyle: "gameover" ou "continua")
+//    end:     true → tela de fim
+//             endStyle:   "fim" (padrão), "gameover" ou "continua"
+//             endHeading: título grande (padrão: Fim / Game Over / Continua…)
+//             endTitle:   subtítulo · endNote: linha menor · endKicker: texto acima do título
 // =====================================================================
 
 const STORY_TITLE = "Caçados Pelo Fim";
@@ -56,13 +60,12 @@ const FLAGS = {
 };
 
 const SCENES = {
-  // ======================== O APARTAMENTO ========================
   cena_1: {
     img: "cena_1",
     music: "abertura",
     ambient: "abafada",
     lines: [
-      { speaker: "", fx: "zoom", text: "A chuva martela os vidros do apartamento." },
+      { speaker: "", fx: "zoom", text: "A chuva cai sobre os vidros do apartamento." },
       { speaker: "", text: "Lá fora, Neo-América nunca dorme. Aqui dentro, alguém também não." },
     ],
     next: "cena_2",
@@ -81,7 +84,7 @@ const SCENES = {
     img: "cena_3",
     lines: [
       { speaker: "", text: "Canecas de café se acumulam entre placas abertas, chips queimados e mapas presos às paredes com fita adesiva." },
-      { speaker: "", text: "No centro do mural, um nome circulado três vezes: Yan Dias Ferreira." },
+      { speaker: "", text: "No centro do mural, um nome circulado três vezes: Yan Dias Ferreira - Conselheiro de Neo-América." },
     ],
     next: "cena_4",
   },
@@ -90,7 +93,7 @@ const SCENES = {
     img: "cena_4",
     lines: [
       { speaker: "", text: "Alexia digita sem parar. Linhas de código refletem em seus olhos enquanto textos com marca d'água rolam pela tela." },
-      { speaker: "alexia", text: "Vamos… só mais uma pasta." },
+      { speaker: "alexia", text: "Vamos… só mais mais um pouco." },
       { speaker: "pulseira", sfx: "glitch_digital", text: "Copiando arquivos… 87%… 94%…" },
     ],
     next: "cena_5",
@@ -100,7 +103,7 @@ const SCENES = {
     img: "cena_5",
     music: "fuga",
     lines: [
-      { speaker: "", sfx: "alarme", fx: "alarme,tremor", text: "Um alarme dispara. A tela congela." },
+      { speaker: "", sfx: "alarme", fx: "alarme,tremor", text: "Um alarme dispara. As telas congelam." },
       { speaker: "sistema", sfx: "erro", fx: "alarme,glitch", text: "LOCALIZAÇÃO COMPROMETIDA" },
       { speaker: "", fx: "alarme", text: "As luzes do apartamento mudam para vermelho." },
     ],
@@ -111,8 +114,8 @@ const SCENES = {
     img: "cena_6",
     lines: [
       { speaker: "", sfx: "helicoptero", fx: "clarao", text: "Do lado de fora, uma luz forte atravessa a chuva e invade a janela." },
-      { speaker: "pulseira", text: "Drone de vigilância. Distância: 40 metros." },
-      { speaker: "alexia", text: "Já me acharam." },
+      { speaker: "pulseira", text: "Inimigos se aproximando." },
+      { speaker: "alexia", text: "Chegaram antes do previsto." },
       { speaker: "", text: "Alexia respira fundo. E corre." },
     ],
     next: "cena_7",
@@ -122,9 +125,9 @@ const SCENES = {
     img: "cena_7",
     lines: [
       { speaker: "", sfx: "computador", text: "Os dedos voam pelo teclado. Arquivos começam a ser apagados." },
-      { speaker: "", sfx: "fogo,faisca", fx: "clarao", text: "O café derramado chega aos HDs, que pegam fogo. Faíscas saltam dos servidores." },
-      { speaker: "", text: "Ela agarra a mochila jogada ao lado da cadeira." },
-      { speaker: "alexia", text: "Porta ou janela. Decide, Alexia." },
+      { speaker: "", sfx: "fogo,faisca", fx: "clarao", text: "O café é derramado nos HDs, que pegam fogo. Faíscas saltam dos servidores." },
+      { speaker: "", text: "Ela agarra a mochila jogada ao lado da cadeira e se prepara para sair." },
+      { speaker: "alexia", text: "Porta ou janela. Escolha" },
     ],
     choices: [
       { label: "Fugir pela porta", to: "escolha_a1_1" },
@@ -132,12 +135,11 @@ const SCENES = {
     ],
   },
 
-  // ---- A1: a porta (captura) ----
   escolha_a1_1: {
     img: "escolha_a1_1",
     lines: [
-      { speaker: "", sfx: "explosao,vidro", fx: "clarao,tremor", text: "A porta do apartamento explode." },
-      { speaker: "", text: "Alexia ergue os olhos." },
+      { speaker: "", sfx: "explosao,vidro", fx: "clarao,tremor", text: "Ao correr para a porta, a mesma explode em seguida." },
+      { speaker: "", text: "Alexia voa alguns centímetros e cai no chão." },
     ],
     next: "escolha_a1_2",
   },
@@ -157,27 +159,24 @@ const SCENES = {
     endNote: "Quem foge pela frente encontra quem chega pela frente.",
   },
 
-  // ---- A2: a janela ----
   escolha_a2_1: {
     img: "escolha_a2_1",
     ambient: "chuva",
     lines: [
       { speaker: "", sfx: "vidro", text: "Alexia abre a janela e salta para a escada de incêndio." },
-      { speaker: "", text: "Sobe os degraus de dois em dois, com a chuva batendo no rosto." },
     ],
     next: "escolha_a2_2",
   },
 
   escolha_a2_2: {
-    img: "escolha_a2_2",
+    img: "preto",
     lines: [
-      { speaker: "", sfx: "explosao_grave", fx: "tremor", text: "Lá embaixo, a porta do apartamento explode. Tarde demais para eles." },
-      { speaker: "", text: "Alexia corre pela cobertura encharcada." },
+      { speaker: "", text: "Ela desce os degraus de dois em dois." },
+      { speaker: "", text: "Lá em cima, a porta do apartamento explode. Mas é tarde demais para eles. Alexia já está no chão." },
     ],
     next: "cena_8",
   },
 
-  // ======================== A CIDADE ========================
   cena_8: {
     img: "cena_8",
     lines: [
@@ -199,7 +198,7 @@ const SCENES = {
   cena_10: {
     img: "cena_10",
     lines: [
-      { speaker: "", fx: "glitch", sfx: "glitch", text: "Ela invade as câmeras sem diminuir o ritmo. Semáforos enlouquecem." },
+      { speaker: "", sfx: "glitch", fx: "glitch", text: "Ela invade as câmeras sem diminuir o ritmo. Semáforos enlouquecem." },
       { speaker: "", sfx: "metal", fx: "tremor", text: "Outdoors trocam propagandas por mensagens de erro. Carros colidem atrás dela." },
       { speaker: "", sfx: "apagao", fx: "escurecer", text: "Então, toda a avenida cai na escuridão. Os hologramas desaparecem. Pessoas gritam nas ruas." },
       { speaker: "", fx: "escurecer", text: "A pulseira a guia pela penumbra, mas sua mente a leva para outro lugar." },
@@ -233,7 +232,6 @@ const SCENES = {
     ],
   },
 
-  // ---- B1: a avenida (captura) ----
   escolha_b1_1: {
     img: "escolha_b1_1",
     lines: [
@@ -264,7 +262,6 @@ const SCENES = {
     endNote: "O caminho mais rápido também é o mais vigiado.",
   },
 
-  // ---- B2: os becos ----
   escolha_b2_1: {
     img: "escolha_b2_1",
     lines: [
@@ -300,7 +297,6 @@ const SCENES = {
     next: "escolha_c1_1",
   },
 
-  // ======================== O METRÔ ========================
   escolha_c1_1: {
     img: "escolha_c1_1",
     ambient: "abafada",
@@ -338,7 +334,7 @@ const SCENES = {
     img: "cena_16",
     lines: [
       { speaker: "", sfx: "vibrate", text: "De repente, todas as pulseiras do vagão vibram ao mesmo tempo." },
-      { speaker: "", fx: "piscar", sfx: "flicker", text: "As pessoas olham para os próprios pulsos. Telas holográficas surgem no ar. A iluminação oscila." },
+      { speaker: "", sfx: "flicker", fx: "piscar", text: "As pessoas olham para os próprios pulsos. Telas holográficas surgem no ar. A iluminação oscila." },
       { speaker: "transmissao", sfx: "news", fx: "glitch", text: "Atenção, cidadãos de Neo-América. Comunicado oficial." },
       { speaker: "", text: "O símbolo da cidade aparece: uma águia segurando um escudo partido, atravessada por linhas de código." },
     ],
@@ -378,7 +374,6 @@ const SCENES = {
     ],
   },
 
-  // ---- D2: sorrir ----
   escolha_d2_1: {
     img: "escolha_d2_1",
     lines: [
@@ -403,7 +398,6 @@ const SCENES = {
       { speaker: "", sfx: "apagao", text: "Alexia toca a pulseira e as luzes do vagão se apagam." },
       { speaker: "", text: "Quando voltam a acender, ela já está em outro vagão, com o trem prestes a abrir as portas." },
     ],
-    // A escolha da plataforma pesa aqui: o trem da direita para numa estação vigiada
     next: [
       { if: "plataforma_direita", to: "escolha_d2_3" },
       { to: "d2_escapa" },
@@ -434,7 +428,6 @@ const SCENES = {
     next: "lembranca_codigo",
   },
 
-  // ---- D1: desviar o rosto ----
   escolha_d1_1: {
     img: "escolha_d1_1",
     lines: [
@@ -453,12 +446,11 @@ const SCENES = {
     next: "lembranca_codigo",
   },
 
-  // ======================== OS ARQUIVOS ========================
   lembranca_codigo: {
     img: "preto",
     music: "segredos",
     lines: [
-      { speaker: "", fx: "glitch", sfx: "glitch", text: "Linhas de código preenchem sua mente mais uma vez." },
+      { speaker: "", sfx: "glitch", fx: "glitch", text: "Linhas de código preenchem sua mente mais uma vez." },
     ],
     next: "cena_19",
   },
@@ -493,7 +485,6 @@ const SCENES = {
     next: "cena_22",
   },
 
-  // ======================== A RUA E O HOSPITAL ========================
   cena_22: {
     img: "cena_22",
     music: "fuga",
@@ -525,7 +516,7 @@ const SCENES = {
   cena_25: {
     img: "cena_25",
     lines: [
-      { speaker: "", fx: "glitch", sfx: "static", text: "A chuva escorre por seu rosto enquanto a propaganda falha em distorções." },
+      { speaker: "", sfx: "static", fx: "glitch", text: "A chuva escorre por seu rosto enquanto a propaganda falha em distorções." },
     ],
     next: "hospital_memoria",
   },
@@ -628,7 +619,6 @@ const SCENES = {
     next: "viaduto_alarme",
   },
 
-  // ======================== O VIADUTO ========================
   viaduto_alarme: {
     img: "preto",
     music: "tensao",
@@ -671,7 +661,6 @@ const SCENES = {
     ],
   },
 
-  // ---- G1: fingir rendição ----
   escolha_g1_1: {
     img: "escolha_g1_1",
     lines: [
@@ -687,8 +676,8 @@ const SCENES = {
     img: "cena_36",
     music: "combate",
     lines: [
-      { speaker: "", if: "rendeu", sfx: "apagao", fx: "escurecer", text: "Ainda ajoelhada, ela desliza o polegar pela pulseira. Todas as luzes se apagam, exceto as das viaturas." },
-      { speaker: "", if: "!rendeu", sfx: "apagao", fx: "escurecer", text: "O polegar desliza pela pulseira e todas as luzes se apagam, exceto as das viaturas." },
+      { speaker: "", sfx: "apagao", fx: "escurecer", if: "rendeu", text: "Ainda ajoelhada, ela desliza o polegar pela pulseira. Todas as luzes se apagam, exceto as das viaturas." },
+      { speaker: "", sfx: "apagao", fx: "escurecer", if: "!rendeu", text: "O polegar desliza pela pulseira e todas as luzes se apagam, exceto as das viaturas." },
       { speaker: "", sfx: "metal", text: "Ela joga uma granada, que quica no asfalto." },
     ],
     next: "cena_37",
@@ -804,7 +793,6 @@ const SCENES = {
     ],
   },
 
-  // ---- H2: fumaça (captura) ----
   escolha_h2_1: {
     img: "escolha_h2_1",
     lines: [
@@ -838,7 +826,6 @@ const SCENES = {
     endNote: "Os óculos de Alexia enxergam no escuro, não através da fumaça.",
   },
 
-  // ---- H1: o vírus ----
   escolha_h1_2: {
     img: "escolha_h1_2",
     lines: [
@@ -930,7 +917,6 @@ const SCENES = {
     next: "cena_53",
   },
 
-  // ======================== O COMANDANTE ========================
   cena_53: {
     img: "cena_53",
     music: "tensao",
@@ -1007,7 +993,6 @@ const SCENES = {
     ],
   },
 
-  // ---- I1: rápido (captura) ----
   escolha_i1_preto: {
     img: "preto",
     lines: [
@@ -1032,7 +1017,6 @@ const SCENES = {
     endNote: "O comandante estava dentro da água. Talvez o disco não precisasse tocá-lo.",
   },
 
-  // ---- I2: com estilo ----
   escolha_i2_1: {
     img: "escolha_i2_1",
     lines: [
@@ -1073,7 +1057,6 @@ const SCENES = {
     next: "cena_61",
   },
 
-  // ======================== O AMANHECER ========================
   cena_61: {
     img: "cena_61",
     music: "metro",
